@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>size</title></head>
+<body>
+<pre id="out">loading…</pre>
+<script>
+const files = ["assets/img/coachella-hero.webp","assets/img/sticker-hero.webp","assets/img/coachella-problem-1.webp","assets/img/coachella-solution-1.webp","assets/img/coachella-result-1.webp"];
+const out = [];
+let done = 0;
+files.forEach(src => {
+  const im = new Image();
+  im.onload = () => { out.push(src + " " + im.naturalWidth + "x" + im.naturalHeight + " ratio " + (im.naturalWidth / im.naturalHeight).toFixed(3)); if (++done === files.length) finish(); };
+  im.onerror = () => { out.push(src + " ERROR"); if (++done === files.length) finish(); };
+  im.src = src;
+});
+function finish(){ document.getElementById("out").textContent = "RESULTS\n" + out.join("\n"); }
+</script>
+</body></html>

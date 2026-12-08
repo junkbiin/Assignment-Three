@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>header test</title></head>
+<body>
+<pre id="out">running…</pre>
+<div id="frames"></div>
+<script>
+const widths = [390, 640, 768, 820, 900, 1024, 1100, 1280];
+const frames = document.getElementById("frames");
+const jobs = widths.map(w => {
+  const f = document.createElement("iframe");
+  f.style.cssText = "border:0;position:absolute;left:-9999px;top:0;width:" + w + "px;height:600px";
+  f.src = "index.html";
+  frames.appendChild(f);
+  return new Promise(res => { f.onload = () => setTimeout(() => res({ f, w }), 2500); });
+});
+Promise.all(jobs).then(rows => {
+  const lines = [];
+  for (const { f, w } of rows) {
+    const d = f.contentDocument, ww = f.contentWindow;
+    const header = d.querySelector("header > div");
+    const de = d.documentElement;
+    const nav = d.querySelector('header nav[aria-label="Main navigation"]');
+    const navVisible = nav && ww.getComputedStyle(nav).display !== "none";
+    const right = nav ? null : null;
+    lines.push(w + "px  docScroll=" + de.scrollWidth + "  headerScroll=" + header.scrollWidth + "  headerClient=" + header.clientWidth + "  nav=" + (navVisible ? "visible" : "hidden") + (header.scrollWidth > header.clientWidth ? "  OVERFLOW" : ""));
+  }
+  document.getElementById("out").textContent = "RESULTS\n" + lines.join("\n");
+});
+</script>
+</body></html>
