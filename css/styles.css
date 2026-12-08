@@ -1,0 +1,405 @@
+/* ==========================================================================
+   sarah · portfolio — custom stylesheet
+   --------------------------------------------------------------------------
+   Tailwind handles the layout utilities (loaded from js/tailwind-play.js).
+   This file holds:
+     1. Fonts
+     2. Theme colours / tokens
+     3. Reusable "creative-artsy" pieces (grid, doodle box, tape, grain…)
+     4. Animations
+     5. Small helpers (reveal, mobile menu, contact form, playground)
+   Edit colours in the :root / .t-creative-artsy block below.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FONTS
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Handjet";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/handjet-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Just Me Again Down Here";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/just-me-again-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/dm-mono-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/dm-mono-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/instrument-serif-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+}
+
+/* --------------------------------------------------------------------------
+   2. THEME TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  --font-artsy-display: "Handjet", "Arial Black", "Helvetica Neue", sans-serif;
+  --font-artsy-hand: "Just Me Again Down Here", "Comic Sans MS", "Bradley Hand", "Segoe Print", cursive;
+  --font-artsy-mono: "DM Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
+  --font-artsy-sans: "Inter", system-ui, sans-serif;
+}
+
+.t-creative-artsy {
+  --ca-surface: #fffdf8;
+  --ca-ink: #191510;
+  --ca-gray: #857b69;
+  --ca-chrome: #ece3d1;
+  --ca-tick: #c0b49d;
+  --ca-grid-line: #1915100f;
+  --ca-grid-dot: #19151029;
+
+  /* brand colours — change these to re-theme the whole site */
+  --ca-blue: #d9263f;
+  --ca-cyan: #b7c6ef;
+  --ca-yellow: #f0a93c;
+  --ca-yellow-soft: #f3e2ad;
+  --ca-tan: #f3e2ad;
+  --ca-magenta: #ff4d8d;
+  --ca-pink: #ff4d8d;
+  --ca-green: #16b06a;
+  --ca-mint: #a9dfc6;
+  --ca-pink-soft: #ffc6da;
+  --ca-purple: #a9dfc6;
+  --ca-orange: #ff6a35;
+  --ca-brown: #5c3a2e;
+  --ca-star: #f7c948;
+
+  font-family: var(--font-artsy-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-artsy-sans);
+}
+
+/* --------------------------------------------------------------------------
+   3. CREATIVE-ARTSY PIECES
+   -------------------------------------------------------------------------- */
+.ca-grid {
+  background-color: var(--ca-surface);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 33px,
+    var(--ca-grid-dot) 33px,
+    var(--ca-grid-dot) 34px
+  );
+}
+
+.ca-doodle-box {
+  border-radius: 255px 15px 225px / 15px 225px 15px 255px;
+}
+
+.ca-display {
+  font-family: var(--font-artsy-display, "Arial Black", "Helvetica Neue", sans-serif);
+  font-variation-settings: "ELGR" 1, "ELSH" 7;
+  font-weight: 800;
+}
+
+.ca-hand {
+  font-family: var(--font-artsy-hand, "Comic Sans MS", "Bradley Hand", "Segoe Print", cursive);
+}
+
+.ca-mono {
+  font-family: var(--font-artsy-mono, ui-monospace, "SFMono-Regular", "Menlo", monospace);
+}
+
+/* washi-tape corner */
+.ca-tape {
+  position: relative;
+}
+.ca-tape::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  border-top: 0 solid transparent;
+  border-bottom: 15px solid #19151038;
+  border-left: 15px solid transparent;
+  border-right: 0 solid transparent;
+}
+
+/* grainy paper overlay */
+.ca-grain {
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='cn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cn)'/%3E%3C/svg%3E");
+}
+
+/* image inside a `fill` wrapper */
+.fill-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   4. ANIMATION
+   -------------------------------------------------------------------------- */
+.ca-wobble {
+  animation: 2.8s ease-in-out infinite ca-wobble;
+}
+.ca-spin-slow {
+  animation: 9s linear infinite ca-spin;
+}
+.ca-blink {
+  transform-origin: 50%;
+  animation: 4.4s ease-in-out infinite ca-blink;
+}
+.ca-cycle {
+  animation: 3.2s step-end infinite ca-cycle;
+}
+.ca-cycle-late {
+  animation: 3.2s step-end -1.6s infinite ca-cycle;
+}
+.ca-emoji-a {
+  animation: 4.4s ease-in-out infinite ca-emoji-swap;
+}
+.ca-emoji-b {
+  opacity: 0;
+  animation: 4.4s ease-in-out -2.2s infinite ca-emoji-swap;
+}
+
+/* splash screen */
+.ca-splash {
+  animation: 0.45s 1.7s forwards ca-splash-out;
+}
+.ca-splash-b1 {
+  animation: 10ms linear 0.9s forwards ca-splash-swap;
+}
+.ca-splash-b2 {
+  opacity: 0;
+  transform: none;
+  animation: 10ms linear 0.9s forwards ca-splash-in;
+}
+.ca-splash-char {
+  opacity: 0;
+  transform: translateY(0.3em);
+  animation: 0.22s forwards ca-splash-in;
+}
+
+@keyframes ca-wobble {
+  0%, 100% { transform: rotate(6deg); }
+  50% { transform: rotate(-5deg); }
+}
+@keyframes ca-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ca-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+@keyframes ca-cycle {
+  0%, 49.9% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes ca-splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes ca-splash-swap {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes ca-splash-in {
+  to { opacity: 1; transform: none; }
+}
+@keyframes ca-emoji-swap {
+  0%, 48% { opacity: 1; }
+  52%, 98% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   5. REVEAL / SCROLL ANIMATION
+   Elements start hidden with an inline transform supplied by the HTML,
+   then main.js eases them to their resting position as they scroll in.
+   -------------------------------------------------------------------------- */
+[data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+/* --y = distance, --r = resting rotation, --s = start scale */
+[data-reveal="drop"] {
+  opacity: 0;
+  transform: translateY(var(--y, -28px)) rotate(var(--r, 0deg));
+}
+[data-reveal="rise"] {
+  opacity: 0;
+  transform: translateY(var(--y, 28px));
+}
+[data-reveal="scale"] {
+  opacity: 0;
+  transform: scale(var(--s, 0.8));
+}
+[data-reveal="pop"] {
+  opacity: 0;
+  transform: scale(var(--s, 0.55));
+}
+[data-reveal="letter"] {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(var(--rise, 0.5em));
+}
+
+[data-reveal].is-revealed {
+  opacity: 1 !important;
+  transform: none !important;
+  will-change: auto;
+}
+
+/* split letter */
+.split-char {
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   6. HEADER / MOBILE MENU
+   -------------------------------------------------------------------------- */
+#mobile-menu {
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+#mobile-menu.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --------------------------------------------------------------------------
+   7. CONTACT FORM
+   -------------------------------------------------------------------------- */
+.ca-form-step[hidden] {
+  display: none;
+}
+.ca-form-field {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ca-ink);
+  font-size: 1rem;
+  line-height: 1.5;
+  outline: none;
+}
+.ca-form-field::placeholder {
+  color: color-mix(in srgb, var(--ca-ink) 55%, transparent);
+}
+.ca-form-textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+.ca-form-input {
+  border-bottom: 2px solid color-mix(in srgb, var(--ca-ink) 25%, transparent);
+  padding-bottom: 0.25rem;
+}
+
+/* success card */
+#ca-contact-success[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. PLAYGROUND
+   -------------------------------------------------------------------------- */
+[data-drag] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+[data-drag].is-dragging {
+  cursor: grabbing;
+  z-index: 50;
+}
+#playground-stage {
+  transition: transform 0.2s ease-out;
+  transform-origin: 50% 45%;
+}
+
+/* --------------------------------------------------------------------------
+   9. MISC
+   -------------------------------------------------------------------------- */
+::selection {
+  background: var(--ca-yellow);
+  color: var(--ca-ink);
+}
+
+/* keep the sticky work cards from being clipped */
+@media (min-width: 1024px) {
+  #work > div:last-child {
+    isolation: isolate;
+  }
+}
+
+/* polite scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ca-tick) transparent;
+}
+
+/* --------------------------------------------------------------------------
+   10. REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .ca-splash {
+    display: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
